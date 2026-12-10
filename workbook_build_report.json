@@ -1,0 +1,16 @@
+{
+  "environment": {
+    "node_version": "v24.22.1",
+    "artifact_tool_version": "2.8.158"
+  },
+  "sample_rows": 50,
+  "audit_rows": 38,
+  "previews": [
+    "/Users/luojiajueshimeishaonv/Desktop/法律性中英术语对照/outputs/01a1eeab-d682-7860-94da-12b9c978e058/seed1118_50/previews/sample_first.png",
+    "/Users/luojiajueshimeishaonv/Desktop/法律性中英术语对照/outputs/01a1eeab-d682-7860-94da-12b9c978e058/seed1118_50/previews/sample_last.png",
+    "/Users/luojiajueshimeishaonv/Desktop/法律性中英术语对照/outputs/01a1eeab-d682-7860-94da-12b9c978e058/seed1118_50/previews/audit_method.png",
+    "/Users/luojiajueshimeishaonv/Desktop/法律性中英术语对照/outputs/01a1eeab-d682-7860-94da-12b9c978e058/seed1118_50/previews/audit_provenance.png"
+  ],
+  "inspect_summary": "{\"kind\":\"table\",\"sheet\":\"抽样术语\",\"address\":\"A1:F4\",\"rows\":4,\"cols\":6,\"values\":[[\"source_text\",\"target_text\",\"source\",\"category\",\"human_checked\",\"unit\"],[\"親屬間扶養事件\",\"Matters of relatives maintenance\",\"家事事件法\\n文件：法律學名詞-性別與家事法壓縮檔_0.xlsx\\n工作表：Sheet1；行号：506；ID：21324627\\n抽样：简单随机不放回；seed=812；顺序=118\\n本次复抽：简单随机不放回；seed=1118；顺序=1\\n父样本文件：法律术语随机抽检500条_seed812.xlsx\\n父样本位置：抽样术语!第119行（原500条中第118条）\",null,null,\"term\"],[\"職能復健專業機構\",\"Professional institute for occupational rehabilitation\",\"職災保險法第66條第1項\\n文件：法律學名詞-社會法壓縮檔_0.xlsx\\n工作表：Sheet1；行号：179；ID：21396188\\n抽样：简单随机不放回；seed=812；顺序=460\\n本次复抽：简单随机不放回；seed=1118；顺序=2\\n父样本文件：法律术语随机抽检500条_seed812.xlsx\\n父样本位置：抽样术语!第461行（原500条中第460条）\",null,null,\"term\"],[\"獎懲之差別待遇\",\"Differential treatment in rewards and penalties\",\"性別平等教育法 第14條\\n文件：法律學名詞-性別與家事法壓縮檔_0.xlsx\\n工作表：Sheet1；行号：48；ID：7197067\\n抽样：简单随机不放回；seed=812；顺序=364\\n本次复抽：简单随机不放回；seed=1118；顺序=3\\n父样本文件：法律术语随机抽检500条_seed812.xlsx\\n父样本位置：抽样术语!第365行（原500条中第364条）\",null,null,\"term\"]]}",
+  "formula_error_scan": "{\"kind\":\"notice\",\"message\":\"Cell search matched 0 entries.\"}"
+}

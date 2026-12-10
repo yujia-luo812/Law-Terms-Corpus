@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff1f5">
+<meta name="description" content="Learning report and AI Use Declaration for a 500-term Chinese–English legal terminology study.">
+<title>Learning Report | Chinese Legal Terms in English</title><link rel="icon" href="data:,">
+<style>
+:root{
+ --paper:#fff1f5;--panel:#fffafb;--ink:#221c3f;--muted:#655c76;--line:#ead9e5;
+ --purple:#49339a;--literal:#533dad;--amplification:#b32b6a;--omission:#a24c33;--functional:#176f72;
+ --display:"Songti TC","Noto Serif TC","PMingLiU",Georgia,serif;
+ --sans:"Avenir Next","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+ --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{margin:0;color:var(--ink);font:16px/1.65 var(--sans);background:var(--paper)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button:disabled{cursor:default}
+button,a,input,select,summary{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid #8830a1;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+::selection{background:#e8c1f3;color:#271a45}
+[hidden]{display:none!important}
+.wrap{width:min(1200px,calc(100% - 88px));margin-inline:auto}
+.skip{position:fixed;left:1rem;top:1rem;z-index:10;background:white;padding:.5rem 1rem;transform:translateY(-200%)}
+.skip:focus{transform:none}
+.topbar{z-index:5;position:sticky;top:0;background:#fff2f7f2;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.topbar .wrap{min-height:67px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-weight:750;display:flex;align-items:center;flex:none;gap:10px;font-size:.95rem;letter-spacing:.045em}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#302357;color:#fde5f1;font:700 19px/1 var(--display)}
+.nav{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.nav a{padding:8px 11px;border-radius:7px;color:var(--muted);font-size:.875rem;font-weight:650}
+.nav a:hover,.nav a[aria-current="location"]{background:#efdeed;color:var(--ink)}
+
+.lang-choice{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;clip-path:inset(50%)}
+.lang-switch{display:flex;flex:none;gap:2px;padding:3px;background:#f1e4ef;border:1px solid var(--line);border-radius:8px;font-size:.8rem;font-weight:700}
+.lang-switch label{cursor:pointer;padding:5px 9px;border-radius:5px}
+#lang-zh:checked~.topbar [for=lang-zh],#lang-en:checked~.topbar [for=lang-en]{background:var(--panel);box-shadow:0 1px 4px #42205423}
+#lang-zh:focus-visible~.topbar [for=lang-zh],#lang-en:focus-visible~.topbar [for=lang-en]{outline:2px solid #8830a1;outline-offset:2px}
+#lang-zh:checked~* .i18n-en,#lang-en:checked~* .i18n-zh{display:none!important}
+.nav a[aria-current="page"]{background:#efdeed;color:var(--ink)}
+.report-hero{padding:60px 0 48px;background:radial-gradient(ellipse at 86% 37%,#f2c9e8 0%,transparent 70%),linear-gradient(110deg,#ffecf4,#fce0ee);border-bottom:1px solid var(--line)}
+.report-hero .course{font-size:.83rem;font-weight:750;color:#71416b}
+.report-hero h1{font:800 clamp(2.4rem,6vw,4.75rem)/1.14 var(--display);margin:.16em 0 .25em}
+.report-hero .summary{max-width:60ch;color:var(--muted);font-size:1.08rem}
+.report-layout{display:grid;grid-template-columns:minmax(150px,200px) minmax(0,800px);justify-content:center;gap:clamp(24px,5vw,64px);padding-block:34px 60px}
+.report-toc{align-self:start;position:sticky;top:105px;padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.report-toc strong{display:block;margin:0 0 8px 8px;font-size:.85rem}
+.report-toc a{display:block;border-radius:5px;padding:.32rem .5rem;font-size:.9rem;color:var(--muted)}
+.report-toc a:hover,.report-toc a:focus-visible{background:#efdeed;color:var(--ink)}
+.report-body{min-width:0}
+.report-body section{margin:0 0 32px;padding:0 0 25px;border-bottom:1px solid var(--line)}
+.report-body h2{font:750 clamp(1.65rem,3vw,2.3rem)/1.25 var(--display);margin-bottom:14px}
+.report-body h3{font-size:1.12rem;margin:20px 0 8px}
+.report-body p,.report-body ul,.report-body ol{font-size:1rem;line-height:1.75;margin:0 0 12px;overflow-wrap:anywhere}
+.report-body li+li{margin-top:.5rem}
+.report-body section a,.report-footer a{color:var(--purple);text-decoration:underline;text-underline-offset:.23em}
+.report-body code{background:#f0e1ef;padding:.09em .26em;border-radius:4px;overflow-wrap:anywhere}
+.report-figure{margin:20px 0;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.report-figure figcaption,.report-table caption{font-weight:750;margin-bottom:12px;text-align:left}
+.report-bar{display:grid;grid-template-columns:minmax(130px,1.15fr) minmax(60px,1.65fr) max-content;gap:10px;align-items:center;margin:.65em 0;font-size:.9rem}
+.report-bar strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.report-bar strong span{color:var(--muted);font-weight:500}
+.report-track{display:block;height:.75rem;background:#efe4ef;border-radius:6px;overflow:hidden}
+.report-track span{display:block;width:var(--fill);height:100%;border-radius:6px;background:var(--color)}
+.report-table{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:20px 0;padding:16px}
+.report-table table{width:100%;border-collapse:collapse;font-size:.88rem;font-variant-numeric:tabular-nums}
+.report-table th,.report-table td{text-align:right;padding:8px;border-bottom:1px solid var(--line)}
+.report-table th:first-child{text-align:left}
+.report-table tbody tr:last-child>*{border-bottom:0}
+#ai-use{padding:clamp(16px,4vw,30px);background:#f8e7f3;border:1px solid #e6d1e3;border-radius:14px}
+.report-footer{border-top:1px solid var(--line);color:var(--muted);padding:20px 0}
+@media(max-width:1000px){html{scroll-padding-top:8rem}.topbar .wrap{display:grid;grid-template-columns:1fr auto;gap:3px 8px;padding-block:8px}.topbar .nav{grid-column:1/-1;grid-row:2;flex-wrap:wrap;white-space:normal}.topbar .lang-switch{grid-column:2;grid-row:1}.report-toc{top:118px}}
+@media(max-width:665px){.wrap{width:calc(100% - 32px)}.nav a{padding:4px 7px}.nav{gap:2px}.report-hero{padding:34px 0}.report-layout{display:block;padding-block:20px 40px}.report-toc{position:static;margin-bottom:24px}.report-toc nav{display:grid;grid-template-columns:1fr 1fr}.report-body section{margin-bottom:24px;padding-bottom:18px}.report-bar{grid-template-columns:1fr auto;gap:2px 8px}.report-track{grid-column:1/-1;grid-row:2}.report-bar strong{grid-column:2;grid-row:1}.report-table{padding:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<input class="lang-choice" type="radio" name="language" id="lang-zh" aria-label="繁體中文">
+<input class="lang-choice" type="radio" name="language" id="lang-en" aria-label="English" checked>
+<a href="#report" class="skip"><span class="i18n-zh" lang="zh-Hant">跳至主要內容</span><span class="i18n-en" lang="en">Skip to main content</span></a>
+<header class="topbar"><div class="wrap">
+<a href="index.html" class="brand"><span class="brand-mark" aria-hidden="true">法</span><span class="i18n-zh" lang="zh-Hant">法律術語研究</span><span class="i18n-en" lang="en">Legal Terminology Study</span></a>
+<nav class="nav" aria-label="Main navigation / 主要導覽"><a href="index.html#overview"><span class="i18n-zh" lang="zh-Hant">概覽</span><span class="i18n-en" lang="en">Overview</span></a><a href="index.html#visualizations"><span class="i18n-zh" lang="zh-Hant">策略分布</span><span class="i18n-en" lang="en">Charts</span></a><a href="index.html#explorer"><span class="i18n-zh" lang="zh-Hant">語料瀏覽</span><span class="i18n-en" lang="en">Corpus</span></a><a href="index.html#codebook"><span class="i18n-zh" lang="zh-Hant">編碼手冊</span><span class="i18n-en" lang="en">Codebook</span></a><a href="#top" aria-current="page"><span class="i18n-zh" lang="zh-Hant">學習報告</span><span class="i18n-en" lang="en">Report</span></a><a href="#ai-use"><span class="i18n-zh" lang="zh-Hant">AI 使用聲明</span><span class="i18n-en" lang="en">AI Use</span></a></nav>
+<div class="lang-switch" aria-label="Interface language / 介面語言"><label for="lang-zh" lang="zh-Hant">繁中</label><label for="lang-en" lang="en">English</label></div>
+</div></header>
+<main id="report">
+<div class="report-hero"><div class="wrap">
+<p class="course" lang="en">Translation Technology in the Age of AI</p>
+<h1><span class="i18n-zh" lang="zh-Hant">學習報告</span><span class="i18n-en" lang="en">Learning Report</span></h1>
+<p class="summary"><span class="i18n-zh" lang="zh-Hant">中文法律術語英譯策略研究</span><span class="i18n-en" lang="en">Chinese Legal Terms in English</span></p>
+</div></div>
+<div class="wrap report-layout">
+<aside class="report-toc"><strong><span class="i18n-zh" lang="zh-Hant">目錄</span><span class="i18n-en" lang="en">On this page</span></strong><nav aria-label="Report sections / 報告章節"><a href="#origin"><span class="i18n-zh" lang="zh-Hant">研究起點</span><span class="i18n-en" lang="en">Origin</span></a><a href="#background"><span class="i18n-zh" lang="zh-Hant">研究背景</span><span class="i18n-en" lang="en">Background</span></a><a href="#gap"><span class="i18n-zh" lang="zh-Hant">研究缺口</span><span class="i18n-en" lang="en">Gap</span></a><a href="#questions"><span class="i18n-zh" lang="zh-Hant">研究問題</span><span class="i18n-en" lang="en">Questions</span></a><a href="#method"><span class="i18n-zh" lang="zh-Hant">研究方法</span><span class="i18n-en" lang="en">Method</span></a><a href="#analysis"><span class="i18n-zh" lang="zh-Hant">研究結果與分析</span><span class="i18n-en" lang="en">Analysis</span></a><a href="#conclusion"><span class="i18n-zh" lang="zh-Hant">結論</span><span class="i18n-en" lang="en">Conclusion</span></a><a href="#reflection"><span class="i18n-zh" lang="zh-Hant">研究反思</span><span class="i18n-en" lang="en">Reflection</span></a><a href="#references"><span class="i18n-zh" lang="zh-Hant">參考資料</span><span class="i18n-en" lang="en">References</span></a><a href="#ai-use"><span class="i18n-zh" lang="zh-Hant">AI 使用聲明</span><span class="i18n-en" lang="en">AI Use Declaration</span></a></nav></aside>
+<article class="report-body"><section id="origin" aria-labelledby="origin-title"><h2 id="origin-title"><span class="i18n-zh" lang="zh-Hant">研究起點</span><span class="i18n-en" lang="en">Origin</span></h2>
+<div class="i18n-zh" lang="zh-Hant">
+<p>我從性別與家事法出發，因為這些術語常凝縮法律身分、權利或家庭關係。我想了解英文如何傳達這些概念，也想知道哪些詞會借用既有的英語法律用語。加入民法與社會法後，我可以比較三份詞彙表的策略分布。原始 Excel 來自臺灣國家教育研究院《樂詞網》的《法律學名詞》下載檔。這些既有中英詞條適合做術語層級的分析。<a href="https://terms.naer.edu.tw/download/">樂詞網下載專區</a>。</p>
+</div><div class="i18n-en" lang="en">
+<p>I started with gender and family law because its terms often condense a legal status, right or family relationship. I wanted to understand how the English entries conveyed those concepts and when they used established English legal expressions. Adding civil and social law gave me three glossaries to compare. The original spreadsheets came from Taiwan’s National Academy for Educational Research (NAER), through its Work of Words terminology database. Its existing bilingual entries are suitable for term-level analysis. <a href="https://terms.naer.edu.tw/download/">NAER downloads</a>.</p>
+</div>
+</section><section id="background" aria-labelledby="background-title"><h2 id="background-title"><span class="i18n-zh" lang="zh-Hant">研究背景</span><span class="i18n-en" lang="en">Background</span></h2>
+<div class="i18n-zh" lang="zh-Hant">
+<p>劉洋、張俊紅與曾宇以刑法罪名為例，指出分析法律術語時需要同時看詞的構成、法律規範和制度背景。張藝緯區分日常義與法律專門義，也指出語言上相似的詞可能只在部分法律功能上對應。這啟發我分開判斷譯文是否保留核心意思、是否採用既有的英語法律用語。<a href="#liu">[1]</a> <a href="#zhang">[2]</a></p>
+<p>蔣毓婧與劉耘男以《民法典》合同編為例，說明翻譯記憶和術語管理能減少重複工作，涉及法律語義的判斷仍須由人處理。李晉對歐盟法律術語庫的研究則說明，以概念組織詞條、提供定義或語境與來源，能幫助使用者理解術語。我借用這兩項研究規劃人機分工，並讓每一筆資料可以追溯。<a href="#jiang">[3]</a> <a href="#li">[4]</a></p>
+</div><div class="i18n-en" lang="en">
+<p>Liu, Zhang and Zeng use criminal offence names to show why the components of a term, legal norms and the underlying legal system all matter. Zhang Yiwei distinguishes everyday and specialised meanings and discusses partial equivalence across legal systems. These studies prompted me to ask separately whether an entry preserves the core meaning and whether it adopts an established English legal expression. <a href="#liu">[1]</a> <a href="#zhang">[2]</a></p>
+<p>Using the contracts part of the Chinese Civil Code, Jiang and Liu show how translation memory and terminology management can reduce repetitive work while leaving legal interpretation to the translator. Li’s study of EU legal termbases explains how concept-based entries, definitions or context, and sources support interpretation. I drew on these studies when deciding what to automate and how to make every entry traceable. <a href="#jiang">[3]</a> <a href="#li">[4]</a></p>
+</div>
+</section><section id="gap" aria-labelledby="gap-title"><h2 id="gap-title"><span class="i18n-zh" lang="zh-Hant">研究缺口</span><span class="i18n-en" lang="en">Gap</span></h2>
+<div class="i18n-zh" lang="zh-Hant">
+<p>樂詞網提供中英詞條及來源。哪些詞採直譯、增譯、省譯或功能對等，以及這些策略在三份詞彙表各有多常見，仍需另外分析。我為 500 筆詞條加上可追查的策略標籤，讓讀者可以從整體分布回到原詞條，檢查規則如何應用。</p>
+</div><div class="i18n-en" lang="en">
+<p>NAER supplies bilingual terms and source information. How often literal translation, amplification, omission and functional equivalence appear across these three glossaries remains an open question. I added traceable strategy labels to 500 entries so readers can move from the overall distribution back to individual coding decisions.</p>
+</div>
+</section><section id="questions" aria-labelledby="questions-title"><h2 id="questions-title"><span class="i18n-zh" lang="zh-Hant">研究問題</span><span class="i18n-en" lang="en">Questions</span></h2>
+<div class="i18n-zh" lang="zh-Hant">
+<ol><li>這 500 筆詞條中，四種英譯策略各有多少筆、各占多少比例？</li><li>以各自的入樣筆數為分母，三個詞彙表的策略分布有何差異？</li><li>遇到語法補足、詞義合併或英語法律慣用語時，怎樣維持一致的判定？</li></ol>
+</div><div class="i18n-en" lang="en">
+<ol><li>How often does each of the four strategies appear in the 500 entries?</li><li>How does the strategy mix differ across the three glossaries when each uses its own sample size as the denominator?</li><li>Which rules help distinguish grammatical additions, compact renderings and established English legal expressions consistently?</li></ol>
+</div>
+</section><section id="method" aria-labelledby="method-title"><h2 id="method-title"><span class="i18n-zh" lang="zh-Hant">研究方法</span><span class="i18n-en" lang="en">Method</span></h2>
+<div class="i18n-zh" lang="zh-Hant">
+<h3>資料清洗與抽樣</h3>
+<p>三份 Excel 按檔名的 Unicode 順序排列，再按各自的 <code>Sheet1</code> 原始列號排序。統一以中文為 <code>source_text</code>、英文為 <code>target_text</code>，將原表每列作為一筆術語。去除中英首尾空白，保留原有拼寫、繁簡體與同一列的多個譯文，不拆分或去重。</p>
+<p>2,997 筆原始資料依序排除整列空白 1,550 筆、缺英文 44 筆及漢字數不超過 4 個的 795 筆，共排除 2,389 筆。缺中文的組別為 0 筆。要求中英皆非空且中文至少有 5 個漢字。以 Python <code>random.Random(812).sample(valid_records, 500)</code> 從 608 筆合格資料進行簡單隨機不放回抽樣，108 筆合格資料未入樣。來源欄保留檔名、工作表、列號、ID 與可得的法名法條。</p>
+<h3>人工核查</h3>
+<p>以 <code>random.Random(1118).sample(records, 50)</code> 從全部 500 筆再抽 50 筆，沒有新增剔除條件。定案工作簿中有 50 筆標記 <code>human_checked=yes</code>（10%），其中 49 筆與復抽日誌重合。主表第 382 列有核查標記、未被復抽，第 423 列被復抽、未標記。網站以定案工作簿的標記為準。現有紀錄未記載人工比對原始來源時查出及修正的錯誤數。</p>
+<h3>編碼試判與修訂紀錄</h3>
+<p>我以爭議詞條回頭檢查分類邊界。以下是有紀錄的修訂。現有資料未留存可核實的獨立 20–30 筆試編清單及逐筆結果。</p>
+<ul><li><strong>增譯須有語義補充。</strong> 冠詞、結構介詞與複數詞尾若只滿足英文語法，維持直譯。</li><li><strong>省譯須省掉獨立概念。</strong> 只判斷中文詞語本身。多個字合成一個英語詞而保留原義，維持直譯。</li><li><strong>功能對等優先。</strong> 當譯文採用法律功能相應的既有英語用語，即使字面也對應，仍歸功能對等。</li><li><strong>多譯文取第一項。</strong> 保留全部譯文供查閱，每列只依第一項給一個策略標籤。</li></ul>
+<p>網站以靜態網頁呈現定案資料，讀者可依關鍵字、策略與人工核查標記查閱，並查看原始來源。<a href="index.html#codebook">完整編碼手冊</a>。<a href="index.html#explorer">語料庫瀏覽器</a>。</p>
+</div><div class="i18n-en" lang="en">
+<h3>Cleaning and sampling</h3>
+<p>I sorted the three Excel files by Unicode filename order, then processed each <code>Sheet1</code> in original row order. I mapped Chinese to <code>source_text</code> and English to <code>target_text</code>. Each row remained one entry. I trimmed surrounding whitespace and preserved original wording, script and translation variants, without splitting entries or deduplicating.</p>
+<p>From 2,997 raw rows I excluded 1,550 entirely blank rows, 44 missing English and 795 with four or fewer Han characters, in that order. These 2,389 exclusions are mutually exclusive. The missing-Chinese groups contained zero rows. Eligible entries had both languages and at least five Han characters. Python’s <code>random.Random(812).sample(valid_records, 500)</code> drew 500 of 608 eligible rows by simple random sampling without replacement, leaving 108 eligible rows unselected. The source field retains the filename, sheet, row, ID and legal citation where available.</p>
+<h3>Manual verification</h3>
+<p>I drew 50 of all 500 entries with <code>random.Random(1118).sample(records, 50)</code>, with no additional exclusions. The final workbook has 50 entries (10%) marked <code>human_checked=yes</code>. Forty-nine overlap with the sampling log. Main-sheet row 382 is marked reviewed and absent from the draw. Row 423 appears in the draw and has no review mark. The website uses the final workbook’s flags. The available records do not give the number of source discrepancies found and corrected during manual review.</p>
+<h3>Trial coding and revisions</h3>
+<p>I used disputed terms to recheck the category boundaries. The revisions below are documented. The project files do not contain a verifiable standalone list and individual results for a 20–30-entry pilot.</p>
+<ul><li><strong>Amplification requires added meaning.</strong> Articles, structural prepositions and plural endings required by English grammar remain literal.</li><li><strong>Omission requires the loss of an independent concept.</strong> Assess the Chinese term itself. A compact rendering that preserves its concepts remains literal.</li><li><strong>Functional equivalence takes priority.</strong> An established English expression that serves the corresponding legal function takes precedence, including when the wording also maps literally.</li><li><strong>Code the first translation variant.</strong> Keep all variants visible and use the first to assign the row’s single label.</li></ul>
+<p>The static site lets readers search by keyword, strategy and review flag, and trace any entry to its source. <a href="index.html#codebook">Full codebook</a>. <a href="index.html#explorer">Corpus explorer</a>.</p>
+</div>
+</section><section id="analysis" aria-labelledby="analysis-title"><h2 id="analysis-title"><span class="i18n-zh" lang="zh-Hant">研究結果與分析</span><span class="i18n-en" lang="en">Analysis</span></h2>
+<div class="i18n-zh" lang="zh-Hant">
+<p>首頁的「各策略的術語數」圖呈現筆數，「各策略占比」圖以全部 500 筆為分母。直譯最多，共 365 筆（73.0%），其次為省譯 62 筆（12.4%）、增譯 44 筆（8.8%）與功能對等 29 筆（5.8%）。</p>
+<figure class="report-figure"><figcaption>四種策略各占多少？</figcaption><div class="report-bar"><span>直譯</span><span class="report-track" aria-hidden="true"><span style="--fill:73.0%;--color:#533dad"></span></span><strong>365 <span>· 73.0%</span></strong></div><div class="report-bar"><span>增譯</span><span class="report-track" aria-hidden="true"><span style="--fill:8.8%;--color:#b32b6a"></span></span><strong>44 <span>· 8.8%</span></strong></div><div class="report-bar"><span>省譯</span><span class="report-track" aria-hidden="true"><span style="--fill:12.4%;--color:#a24c33"></span></span><strong>62 <span>· 12.4%</span></strong></div><div class="report-bar"><span>功能對等</span><span class="report-track" aria-hidden="true"><span style="--fill:5.8%;--color:#176f72"></span></span><strong>29 <span>· 5.8%</span></strong></div></figure>
+<p>「各語料來源的策略組成」提供筆數與比例兩種視圖。直譯在三份表中都是最大類，民法占 77.5%、性別與家事法占 71.7%、社會法占 70.5%。社會法的省譯占 21.1%（20/95），高於另外兩個來源。由於各組入樣筆數和詞條組成不同，這些是樣本內的描述性差異。<a href="index.html#visualizations">查看互動圖表</a>。</p>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="caption-zh"><table><caption id="caption-zh">各來源的策略筆數與直譯占比</caption><thead><tr><th scope="col">詞彙表</th><th scope="col">直譯</th><th scope="col">增譯</th><th scope="col">省譯</th><th scope="col">功能對等</th><th scope="col">總數</th><th scope="col">直譯占比</th></tr></thead><tbody><tr><th scope="row">性別與家事法</th><td>198</td><td>29</td><td>32</td><td>17</td><td>276</td><td>71.7%</td></tr><tr><th scope="row">民法</th><td>100</td><td>9</td><td>10</td><td>10</td><td>129</td><td>77.5%</td></tr><tr><th scope="row">社會法</th><td>67</td><td>6</td><td>20</td><td>2</td><td>95</td><td>70.5%</td></tr></tbody></table></div>
+<h3>四種策略的實例</h3>
+<ul><li><strong>直譯。</strong>「終止契約權」→ <em lang="en">Right to terminate the contract</em>。權利、終止及契約都保留，<em lang="en">to</em> 與 <em lang="en">the</em> 只服務於英文語法。</li><li><strong>增譯。</strong>「約定財產制」→ <em lang="en">Contractual matrimonial property regime</em>。<em lang="en">matrimonial</em> 補出中文未明示的婚姻關係。</li><li><strong>省譯。</strong>「教育部性別平等教育委員會」→ <em lang="en">Gender equality education committee</em>。譯文省掉原詞明示的機關「教育部」。</li><li><strong>功能對等。</strong>「受監護人之最佳利益」→ <em lang="en">Best interests of the ward</em>。<em lang="en">ward</em> 是英語監護語境中表示受監護者的既有法律用語。</li></ul>
+</div><div class="i18n-en" lang="en">
+<p>The homepage’s <strong>Terms by strategy</strong> chart shows counts. <strong>Strategy shares</strong> uses all 500 entries as the denominator. Literal translation leads with 365 entries (73.0%), followed by omission with 62 (12.4%), amplification with 44 (8.8%) and functional equivalence with 29 (5.8%).</p>
+<figure class="report-figure"><figcaption>How common is each translation strategy?</figcaption><div class="report-bar"><span>Literal Translation</span><span class="report-track" aria-hidden="true"><span style="--fill:73.0%;--color:#533dad"></span></span><strong>365 <span>· 73.0%</span></strong></div><div class="report-bar"><span>Amplification</span><span class="report-track" aria-hidden="true"><span style="--fill:8.8%;--color:#b32b6a"></span></span><strong>44 <span>· 8.8%</span></strong></div><div class="report-bar"><span>Omission</span><span class="report-track" aria-hidden="true"><span style="--fill:12.4%;--color:#a24c33"></span></span><strong>62 <span>· 12.4%</span></strong></div><div class="report-bar"><span>Functional Equivalence</span><span class="report-track" aria-hidden="true"><span style="--fill:5.8%;--color:#176f72"></span></span><strong>29 <span>· 5.8%</span></strong></div></figure>
+<p><strong>Strategy mix by source</strong> switches between counts and within-glossary shares. Literal translation is the largest category in every source, at 77.5% in civil law, 71.7% in gender and family law and 70.5% in social law. Social law has the highest omission share, 21.1% (20/95). Since the samples differ in size and content, these are descriptive comparisons. <a href="index.html#visualizations">Open the interactive charts</a>.</p>
+<div class="report-table" tabindex="0" role="region" aria-labelledby="caption-en"><table><caption id="caption-en">Strategy counts and literal share by source</caption><thead><tr><th scope="col">Glossary</th><th scope="col">Literal</th><th scope="col">Amplification</th><th scope="col">Omission</th><th scope="col">Functional eq.</th><th scope="col">Total</th><th scope="col">Literal share</th></tr></thead><tbody><tr><th scope="row">Gender and family law</th><td>198</td><td>29</td><td>32</td><td>17</td><td>276</td><td>71.7%</td></tr><tr><th scope="row">Civil law</th><td>100</td><td>9</td><td>10</td><td>10</td><td>129</td><td>77.5%</td></tr><tr><th scope="row">Social law</th><td>67</td><td>6</td><td>20</td><td>2</td><td>95</td><td>70.5%</td></tr></tbody></table></div>
+<h3>Four examples of coding decisions</h3>
+<ul><li><strong>Literal translation.</strong> <span lang="zh-Hant">終止契約權</span> → <em>Right to terminate the contract</em>. The right, termination and contract are preserved. <em>To</em> and <em>the</em> serve grammatical functions.</li><li><strong>Amplification.</strong> <span lang="zh-Hant">約定財產制</span> → <em>Contractual matrimonial property regime</em>. <em>Matrimonial</em> makes a marriage relationship explicit.</li><li><strong>Omission.</strong> <span lang="zh-Hant">教育部性別平等教育委員會</span> → <em>Gender equality education committee</em>. The explicit reference to the Ministry of Education drops out.</li><li><strong>Functional equivalence.</strong> <span lang="zh-Hant">受監護人之最佳利益</span> → <em>Best interests of the ward</em>. <em>Ward</em> is an established legal expression for a person under guardianship.</li></ul>
+</div>
+</section><section id="conclusion" aria-labelledby="conclusion-title"><h2 id="conclusion-title"><span class="i18n-zh" lang="zh-Hant">結論</span><span class="i18n-en" lang="en">Conclusion</span></h2>
+<div class="i18n-zh" lang="zh-Hant">
+<p>直譯是樣本中最常見的策略，並在三個來源中各居首位。其餘三種策略呈現獨立語義的省略、法律關係的明示，或既有英語法律用語的採用。語料庫、編碼手冊與來源紀錄讓這些判定可以逐筆檢查。所見比例適用於這三份詞彙表、長度篩選條件與編碼優先規則，策略頻率無法衡量翻譯品質。</p>
+</div><div class="i18n-en" lang="en">
+<p>Literal translation is the most frequent strategy overall and within each source. The other categories capture the loss of an independent concept, an explicit legal relationship, or the adoption of an established English legal term. The corpus, codebook and provenance let readers inspect those decisions entry by entry. The findings depend on these glossaries, the length filter and the coding priorities. Frequency alone cannot establish translation quality.</p>
+</div>
+</section><section id="reflection" aria-labelledby="reflection-title"><h2 id="reflection-title"><span class="i18n-zh" lang="zh-Hant">研究反思</span><span class="i18n-en" lang="en">Reflection</span></h2>
+<div class="i18n-zh" lang="zh-Hant">
+<p>最難之處是判斷字面改變是否影響法律概念。劉洋等人及張藝緯的研究提醒我先辨認法律角色。例如，<em lang="en">ward</em> 可作為監護功能的英語對應；要判斷不同法域下權利義務是否相同，仍須查核法條與制度。多譯文也會改變分布。「不安抗辯權」的第一譯文 <em lang="en">Defence due to uncertainty</em> 按規則編為直譯，後列的 <em lang="en">Defense due to anticipatory breach of contract</em> 則補入更具體的解釋。<a href="#liu">[1]</a> <a href="#zhang">[2]</a></p>
+<p>AI 可以協助寫碼、出圖及提出初步標籤。法律詞義和邊界案例仍由我複核。若重做，我會獨立保存試編清單，逐筆記下人工查核的原值、修正值、依據和結果，並請第二位編碼者獨立檢查邊界詞條。我也會借鑑李晉分析的術語資料架構，將法域、法條與詞條來源分欄。<a href="#jiang">[3]</a> <a href="#li">[4]</a></p>
+</div><div class="i18n-en" lang="en">
+<p>The hardest decisions concerned changes in wording that might also change a legal concept. Liu and colleagues and Zhang prompted me to identify the legal role first. I coded <em>ward</em> as a functional counterpart in guardianship. Comparing rights and obligations across jurisdictions would require checking the law in context. Multiple variants can also change the distribution. For <span lang="zh-Hant">不安抗辯權</span>, the first variant, <em>Defence due to uncertainty</em>, was coded as literal. The later <em>Defense due to anticipatory breach of contract</em> supplies a more specific explanation. <a href="#liu">[1]</a> <a href="#zhang">[2]</a></p>
+<p>AI helped write code, plot the data and suggest provisional labels. I reviewed the legal meanings and boundary cases. In a repeat study, I would save a separate pilot list, document original and corrected values with evidence for each manual check, and ask a second coder to review borderline entries independently. Following Li’s discussion of termbase structure, I would give jurisdiction, legal provision and glossary source their own fields. <a href="#jiang">[3]</a> <a href="#li">[4]</a></p>
+</div>
+</section><section id="references" aria-labelledby="references-title"><h2 id="references-title"><span class="i18n-zh" lang="zh-Hant">參考資料</span><span class="i18n-en" lang="en">References</span></h2>
+<ol><li id="liu"><span class="i18n-zh" lang="zh-Hant">刘洋、张俊红、曾宇（2021）。〈法律术语的翻译策略探析——以刑法罪名为例〉。《大学》，29，74–76。</span><span class="i18n-en" lang="en">Liu, Y., Zhang, J., &amp; Zeng, Y. (2021). <span lang="zh">法律术语的翻译策略探析——以刑法罪名为例</span>. <i lang="zh">大学</i>, 29, 74–76.</span></li><li id="zhang"><span class="i18n-zh" lang="zh-Hant">张艺纬（2023）。〈法律英语翻译质量的影响因素与提升对策〉。《英语广场》，29，19–24。</span><span class="i18n-en" lang="en">Zhang, Y. (2023). <span lang="zh">法律英语翻译质量的影响因素与提升对策</span>. <i lang="zh">英语广场</i>, 29, 19–24.</span> <a href="https://doi.org/10.16723/j.cnki.yygc.2023.29.016">DOI</a></li><li id="jiang"><span class="i18n-zh" lang="zh-Hant">蒋毓婧、刘耘男（2023）。〈计算机辅助翻译技术在立法文本翻译中的应用研究〉。《语言与法律研究》，第 2 輯。</span><span class="i18n-en" lang="en">Jiang, Y., &amp; Liu, Y. (2023). <span lang="zh">计算机辅助翻译技术在立法文本翻译中的应用研究</span>. <i lang="zh">语言与法律研究</i>, issue 2.</span></li><li id="li"><span class="i18n-zh" lang="zh-Hant">李晋（2021）。〈欧盟法律翻译术语库建设与使用研究〉。《中国科技翻译》，34(1)，46–49。</span><span class="i18n-en" lang="en">Li, J. (2021). <span lang="zh">欧盟法律翻译术语库建设与使用研究</span>. <i lang="zh">中国科技翻译</i>, 34(1), 46–49.</span> <a href="https://doi.org/10.16024/j.cnki.issn1002-0489.2021.01.013">DOI</a></li></ol><p><span class="i18n-zh" lang="zh-Hant">語料來源為<a href="https://terms.naer.edu.tw/">國家教育研究院樂詞網</a>。<a href="https://terms.naer.edu.tw/mysite/about/2/">樂詞網資料開放宣告</a>。</span><span class="i18n-en" lang="en">Corpus source: <a href="https://terms.naer.edu.tw/">NAER Work of Words</a>. <a href="https://terms.naer.edu.tw/mysite/about/2/">NAER open-data notice</a>.</span></p>
+</section><section id="ai-use" aria-labelledby="ai-use-title"><h2 id="ai-use-title"><span class="i18n-zh" lang="zh-Hant">AI 使用聲明</span><span class="i18n-en" lang="en">AI Use Declaration</span></h2>
+<div class="i18n-zh" lang="zh-Hant">
+<h3>工具與模型</h3>
+<p>我使用 OpenAI 的 ChatGPT／Codex（GPT 系列）。專案紀錄未逐步登記具體模型版本。</p>
+<h3>AI 協助的工作</h3>
+<p>AI 協助撰寫資料清洗和抽樣程式、提出初步分類、彙總筆數、製作網站及圖表。中英術語來自國教院的雙語資料。</p>
+<h3>我負責的工作</h3>
+<p>我選擇詞彙表、篩選條件和兩次抽樣的固定種子，制定編碼規則，複核有爭議的判定，並在工作簿記錄人工核查。定案資料有 50 筆標記為已核查。我也在瀏覽器實際查看網站並回報圖表顯示問題。</p>
+<h3>實際提示詞</h3>
+<ul><li>「若一个词语有两个翻译，按第一个翻译进行分类判断」</li><li>「功能对等，若一个词语有直译又有功能对等，直接判定为功能对等。」</li></ul>
+<h3>AI 的錯誤與修正</h3>
+<p>我打開早期的 AI 生成網頁時，三個圖表區只顯示標題和空白畫面。我以截圖回報。修正版把基本圖表與資料放進 HTML，讓瀏覽器先顯示靜態內容，再以 JavaScript 提供互動。這讓我體會到，圖表需到實際網頁檢視，數字也要與語料資料對照。</p>
+</div><div class="i18n-en" lang="en">
+<h3>Tools and model</h3>
+<p>I used OpenAI ChatGPT and Codex (GPT family). The project records do not identify the model version at every step.</p>
+<h3>AI assistance</h3>
+<p>AI helped write cleaning and sampling code, propose initial labels, tabulate counts, and build the charts and bilingual site. The bilingual terms came from NAER.</p>
+<h3>My role and manual checks</h3>
+<p>I chose the glossaries, filtering conditions and both random seeds, set the coding rules, reviewed disputed labels and recorded manual checks in the workbook. The final version has 50 entries marked as reviewed. I also opened the site in my browser and reported a chart display issue.</p>
+<h3>Prompts I used</h3>
+<ul><li>“If a term has two translations, classify it based on the first one.”</li><li>“If a term fits both literal translation and functional equivalence, code it as functional equivalence.”</li></ul>
+<p>These prompts are translated from my original instructions.</p>
+<h3>An AI error and how I caught it</h3>
+<p>When I opened an early AI-generated page, all three chart panels showed headings above blank plotting areas. I reported it with a screenshot. The revised page includes readable charts and data directly in HTML, with JavaScript adding interactivity. I learned to inspect chart rendering on the actual site and compare the numbers with the table.</p>
+</div>
+</section></article>
+</div></main>
+<footer class="report-footer"><div class="wrap"><a href="index.html"><span class="i18n-zh" lang="zh-Hant">返回專題首頁</span><span class="i18n-en" lang="en">Back to the project</span></a></div></footer>
+<script>
+(function () {
+  var zh = document.getElementById('lang-zh');
+  var en = document.getElementById('lang-en');
+  
+  function syncReportLanguage() {
+    var chinese = document.getElementById('lang-zh').checked;
+    document.querySelectorAll('a[data-language-link], a[href^="index.html"]').forEach(function (link) {
+      link.setAttribute('data-language-link', '');
+      var url = new URL(link.href);
+      if (chinese) url.searchParams.set('lang', 'zh-Hant');
+      else url.searchParams.delete('lang');
+      var relative = url.pathname.split('/').pop();
+      link.setAttribute('href', relative + url.search + url.hash);
+    });
+  }
+
+  function localize() {
+    document.documentElement.lang = zh.checked ? 'zh-Hant' : 'en';
+    document.title = zh.checked ? '學習報告｜中文法律術語英譯策略研究' : 'Learning Report | Chinese Legal Terms in English';
+    syncReportLanguage();
+  }
+  if (new URLSearchParams(location.search).get('lang') === 'zh-Hant') zh.checked = true;
+  zh.addEventListener('change', localize);
+  en.addEventListener('change', localize);
+  localize();
+}());
+</script>
+</body>
+</html>
